@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2級建築施工 2次試験対策</title>
+    <!-- iOS用の設定：ホーム画面に追加したときにアプリ風に見せる -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --accent-color: #3182ce;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 60px; /* ナビゲーションバー用 */
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* コンテンツエリア */
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 画面の切り替え制御 */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* カードデザイン */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+
+        /* 入力フォームとボタン */
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:active {
+            background-color: #2b6cb0;
+        }
+
+        /* 経験記述用の虫食いデザイン */
+        .masked-text {
+            background-color: #edf2f7;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 4px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            font-size: 1rem;
+        }
+
+        .hide-word {
+            background-color: #2d3748;
+            color: #2d3748;
+            padding: 0 5px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .hide-word.revealed {
+            background-color: #feebc8;
+            color: #c05621;
+            font-weight: bold;
+        }
+
+        /* フッターナビゲーション */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #718096;
+            font-size: 0.8rem;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: auto;
+        }
+
+        .nav-btn.active {
+            color: var(--accent-color);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header-title">2級建築施工 対策</header>
+
+    <div class="container">
+        <!-- ページ1：経験記述 -->
+        <div id="page-experience" class="page active">
+            <div class="card">
+                <h2>経験記述の暗記（サンプル）</h2>
+                <p style="font-size: 0.85rem; color: #718096; margin-bottom: 15px;">黒い部分をタップするとキーワードが表示されます。</p>
+                
+                <div class="masked-text">
+                    工期短縮を図るため、<span class="hide-word" onclick="toggleWord(this)">プレキャストコンクリート（PCa）板</span>の採用を計画した。採用にあたり、揚重機である<span class="hide-word" onclick="toggleWord(this)">タワークレーン</span>の定格荷重および作業半径を事前に確認し、安全な運行管理を行った。
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>あなたの経験記述を登録</h2>
+                <textarea id="my-text" rows="5" placeholder="ここに自分の記述を入力してください。自動的にいくつかのキーワードが隠されます。"></textarea>
+                <button onclick="saveAndMask()">登録して暗記開始</button>
+            </div>
+        </div>
+
+        <!-- ページ2：工程管理計算 -->
+        <div id="page-calc" class="page">
+            <div class="card">
+                <h2>工程管理・計算ドリル</h2>
+                <p>次の条件における必要工期を求めよ。</p>
+                <div style="background: #edf2f7; padding: 15px; border-radius: 8px; margin-bottom: 15px; line-height: 1.6;">
+                    <strong>【問題条件】</strong><br>
+                    ・総作業量： <span id="calc-work" style="color: #e53e3e; font-weight: bold;">--</span> ㎡<br>
+                    ・1日あたりの作業員1人の作業能率： <span id="calc-efficiency" style="color: #3182ce; font-weight: bold;">--</span> ㎡/人・日<br>
+                    ・常時配置する作業員数： <span id="calc-workers" style="color: #38a169; font-weight: bold;">--</span> 人
+                </div>
+                <button onclick="generateQuestion()" style="background-color: #718096; margin-bottom: 10px;">数値をランダム変更</button>
+                <button onclick="toggleAnswer()">答えを表示 / 非表示</button>
+                
+                <div id="calc-answer-box" style="display: none; margin-top: 15px; padding: 15px; background: #feebc8; border-radius: 8px; border: 1px solid #fbd38d;">
+                    <strong>【解答】</strong><br>
+                    必要工期： <span id="calc-ans-days" style="font-weight: bold; font-size: 1.2rem; color: #c05621;">--</span> 日<br><br>
+                    <small style="color: #744210;">※計算式： 総作業量 ÷ (能率 × 人数)<br><span id="calc-formula"></span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下部ナビゲーションバー -->
+    <nav>
+        <button class="nav-btn active" id="btn-exp" onclick="switchPage('experience')">
+            <span class="nav-icon">📝</span>
+            <span>経験記述</span>
+        </button>
+        <button class="nav-btn" id="btn-calc" onclick="switchPage('calc')">
+            <span class="nav-icon">📊</span>
+            <span>工程計算</span>
+        </button>
+    </nav>
+
+    <script>
+        // ページ切り替え処理
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('page-' + pageId).classList.add('active');
+            if (pageId === 'experience') {
+                document.getElementById('btn-exp').classList.add('active');
+                document.getElementById('header-title').innerText = '経験記述暗記';
+            } else {
+                document.getElementById('btn-calc').classList.add('active');
+                document.getElementById('header-title').innerText = '工程管理計算';
+                generateQuestion(); // 画面を開いたときに問題を自動生成
+            }
+        }
+
+        // 経験記述：ワードのタップ開閉
+        function toggleWord(element) {
+            element.classList.toggle('revealed');
+        }
+
+        // 経験記述：自由入力したテキストを自動で一部隠して表示
+        function saveAndMask() {
+            const input = document.getElementById('my-text').value;
+            if(!input) {
+                alert('文章を入力してください！');
+                return;
+            }
+            
+            // 簡易的に特定の建築・工学的ワードを「隠しワード」に変換（デモ用）
+            // 実際はユーザーが隠したい言葉を選べるように改良可能です
+            const keywords = ["工期", "コンクリート", "安全", "管理", "品質", "確認", "作業", "クレーン", "足場", "養生", "高所", "鉄筋"];
+            let masked = input;
+            
+            keywords.forEach(word => {
+                const regex = new RegExp(word, 'g');
+                masked = masked.replace(regex, `<span class="hide-word" onclick="toggleWord(this)">${word}</span>`);
+            });
+
+            // 画面上に反映
+            const container = document.querySelector('#page-experience .masked-text');
+            container.innerHTML = masked;
+        }
+
+        // 計算問題：数値のランダム生成
+        let currentAnswer = 0;
+        let formulaText = "";
+
+        function generateQuestion() {
+            // 現実的な数値の範囲でランダム生成
+            const workers = Math.floor(Math.random() * 5) + 3; // 3〜7人
+            const efficiency = Math.floor(Math.random() * 6) + 5; // 5〜10㎡/人
+            
+            // 工期がきれいな「整数」になるように総作業量を逆算して設定
+            const targetDays = Math.floor(Math.random() * 8) + 5; // 5〜12日
+            const totalWork = workers * efficiency * targetDays;
+
+            document.getElementById('calc-work').innerText = totalWork;
+            document.getElementById('calc-efficiency').innerText = efficiency;
+            document.getElementById('calc-workers').innerText = workers;
+
+            currentAnswer = targetDays;
+            formulaText = `${totalWork} ㎡ ÷ (${efficiency} ㎡/人・日 × ${workers} 人) = ${targetDays} 日`;
+            
+            // 答えは一旦非表示にする
+            document.getElementById('calc-answer-box').style.display = 'none';
+        }
+
+        function toggleAnswer() {
+            const box = document.getElementById('calc-answer-box');
+            if (box.style.display === 'none') {
+                document.getElementById('calc-ans-days').innerText = currentAnswer;
+                document.getElementById('calc-formula').innerText = formulaText;
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
